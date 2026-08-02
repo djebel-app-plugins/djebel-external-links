@@ -109,7 +109,7 @@ class Djebel_Plugin_External_Links
     }
 
     /**
-     * Inserts the rel / target attributes before the closing > of the tag
+     * Adds the rel / target attributes and the processed-marker class to the tag
      * @param string $tag
      * @return string
      */
@@ -130,6 +130,17 @@ class Djebel_Plugin_External_Links
 
         if (!empty($target) && stripos($tag, ' target=') === false) {
             $extra_attribs .= ' target="' . $target . '"';
+        }
+
+        // Stamp a marker class so processed external links are identifiable in CSS / QA.
+        // Merge into an existing class attr, or add one when the tag has none.
+        $marker_class = 'djebel-plugin-external-links-link';
+
+        if (stripos($tag, ' class=') === false) {
+            $extra_attribs .= ' class="' . $marker_class . '"';
+        } elseif (stripos($tag, $marker_class) === false) {
+            // `class="…"` / `class='…'` — capture the quote + value + close quote, append our marker inside
+            $tag = preg_replace('#(class\s*=\s*[\'"])([^\'"]*)([\'"])#i', '$1$2 ' . $marker_class . '$3', $tag);
         }
 
         if (empty($extra_attribs)) {
