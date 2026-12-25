@@ -1,20 +1,9 @@
 <?php
 /*
 dj_plugin_name: Djebel External Links
-dj_plugin_uri: https://djebel.com/plugins/djebel-external-links
 dj_description: Adds rel="nofollow noopener" and target="_blank" to outgoing (external) links so they open in a new tab and are not followed.
 dj_version: 1.0.0
-dj_load_priority: 20
-dj_tags: links, external links, outgoing links, nofollow, seo
-dj_stable_version: 1.0.0
-dj_min_php_ver: 7.4
-dj_min_dj_app_ver: 1.0.0
-dj_tested_with_dj_app_ver: 1.0.0
-dj_author_name: Svetoslav Marinov (Slavi)
-dj_company_name: Orbisius
-dj_author_uri: https://orbisius.com
-dj_text_domain: djebel-external-links
-dj_license: gpl2
+dj_license: GPL-2.0-or-later
 */
 
 $obj = Djebel_Plugin_External_Links::getInstance();
